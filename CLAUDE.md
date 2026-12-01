@@ -12,6 +12,39 @@
 
 Təklif olunan stack (hələ təsdiqlənməyib): **Laravel + MySQL**, admin panel üçün **Filament**.
 
+### Giriş
+- **Tək istifadəçi** (sayt şəxsi istifadə üçündür). Qeydiyyat səhifəsi **olmayacaq** — istifadəçini özü (konsoldan/seeder ilə) yaradır.
+- Giriş: istifadəçi adı/e-poçt + şifrə.
+
+### Təsdiqlənmiş bölmələr
+- **Kitablar / Məqalələr arxivi** — oxuduğu kitablar və məqalələr, səliqəli arxiv kimi. Sahələr (təsdiqlənib):
+  növ (kitab/məqalə), ad, müəllif, kateqoriya/mövzu, dil, status (oxumaq istəyirəm / oxuyuram / oxudum), başlama və bitirmə tarixi, qiymət (1–5 ulduz), qeydlər/xülasə, sitatlar, fayl linki (Google Drive), mənbə linki, etiketlər (tag).
+
+- **Gündəlik plan** — günün işləri, saatlarla.
+- **Tapşırıqlar (To-do)** — ediləcək işlər, status, son tarix.
+- **Dərsliklər** — dərs materialları, fənn və sinfə görə.
+- **Qeyd dəftəri** — sərbəst qeydlər.
+
+- **İngilis dili öyrənmək** — geniş bölmə olacaq (sözlər, qrammatika, dərslər və s. — dəqiqləşdiriləcək).
+
+- **Kitab yazma (müəllif iş otağı)** — ayrıca modul. Öz kitab/məqalələrini yazmaq: hissələrə (fəsillərə) bölünür, şəkil əlavə olunur; yanında qeydlər, şəkillər, istifadə olunan qaynaqlar və s. — hamısı bir layihənin içində, bir yerdə baxmaq/idarə etmək üçün. Detalları sonra danışılacaq.
+
+- **Poçt markaları kolleksiyası** — Azərbaycan poçt markaları kolleksiyası. Ayrıca modul. Detalları sonra danışılacaq.
+- **Şəcərə** — ailə şəcərə ağacı səhifəsi. Ayrıca modul. **Ən sona saxlanılır** (sonuncu qurulacaq).
+
+**Arxitektura qərarı:** hər bölmə geniş olacaq → **modul strukturu**. Hər bölmə öz qovluğunda (modeli, cədvəlləri, səhifələri, ayarları ayrı), menyuda öz qrupu. Bölmələr bir-birinə qarışmır, hər biri ayrıca böyüyür.
+
+(Bu 5 bölmənin sahələri hələ dəqiqləşdirilməyib. Dizaynı istifadəçi sayt qurulduqca deyəcək. Başlamaq üçün istifadəçinin "başla" deməsini gözlə.)
+
+### Saxlama və hosting
+- Baza Google Drive-da ola bilməz. Plan: **böyük fayllar (PDF və s.) Google Drive-da**, saytın bazasında yalnız məlumat + Drive linki.
+- Domen `isayev.az` var. Köhnə hosting problemli idi.
+- **Yeni hosting: Hostinger Unlimited, 12 ay** ($33.48, 2026-12-01 alınıb). Limitsiz sayt, gündəlik backup, SSH, Git, PHP 8.2–8.5, Composer (`composer2`). Auto-renewal söndürüldü (hosting + hədiyyə gələn "Ecommerce Growth") — hər ikisi **2027-12-01** bitir. 2027 noyabrda əl ilə uzatmaq və ya köçmək lazımdır (yeniləmə $203.88/il). Pulsuz domen/e-poçt götürülmədi.
+- Hostinger-də ilk sayt yaradıldı (Start empty, PHP/HTML, server: Frankfurt). Müvəqqəti domen: `glorious-lightgreen-salamander-89.hostingersite.com`. `isayev.az` hələ köhnə hostingdədir və **Cloudflare** üzərindən qurulub — sonra köçürüləcək (DNS Cloudflare-də dəyişiləcək).
+- Hostinger PHP (yoxlanıb, 2026-12-01): **8.5 aktiv**; Laravel extension-ları hamısı açıq (zip, intl, gd, bcmath, pdo_mysql və s.); memory 512M, upload 256M. Sonra dəyişmək təklifi: `opcache.enable` aç, `date.timezone` → Asia/Baku. Web PHP-də `exec`, `proc_open`, `symlink` bağlıdır — artisan əmrlərini SSH-dan işlət.
+- İstifadəçinin ~5 saytı var (Laravel və sadə PHP, WordPress yox) — hamısı Hostinger-ə köçürüləcək (özümüz köçürürük, Hostinger-in pullu köçürməsi yox).
+- Əvvəlcə bu sayt Laragon-da qurulur, sonra hostinqə çıxarılır.
+
 ## Mühit
 
 - Windows 11, Laragon: `C:\laragon`
