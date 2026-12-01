@@ -1,0 +1,12 @@
+# Claude-un lokal ayarları (hər kompüterə aiddir)
+.claude/settings.local.json
+
+# Ümumi
+.env
+.env.*
+!.env.example
+/vendor/
+/node_modules/
+Thumbs.db
+desktop.ini
+.DS_Store
