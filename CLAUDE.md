@@ -1,6 +1,7 @@
 # isayev — layihə qeydləri
 
 İstifadəçi ilə **Azərbaycan dilində** danışılır. İşi addım-addım aparmağı sevir — hamısını birdən yazma, bir addım ver, cavab gözlə. Bəzi işləri (məs. proqram quraşdırmaq) özü etmək istəyir; soruşmadan onun yerinə etmə.
+**Git commit / push-u istifadəçi özü edir** — faylları hazırla, əmrləri yaz, özün commit/push etmə.
 
 ## Layihə nədir
 
@@ -34,7 +35,7 @@ Təklif olunan stack (hələ təsdiqlənməyib): **Laravel + MySQL**, admin pane
 
 **Arxitektura qərarı:** hər bölmə geniş olacaq → **modul strukturu**. Hər bölmə öz qovluğunda (modeli, cədvəlləri, səhifələri, ayarları ayrı), menyuda öz qrupu. Bölmələr bir-birinə qarışmır, hər biri ayrıca böyüyür.
 
-(Bu 5 bölmənin sahələri hələ dəqiqləşdirilməyib. Dizaynı istifadəçi sayt qurulduqca deyəcək. Başlamaq üçün istifadəçinin "başla" deməsini gözlə.)
+(Kitablardan başqa bölmələrin sahələri hələ dəqiqləşdirilməyib. Dizaynı istifadəçi sayt qurulduqca deyəcək. Başlamaq üçün istifadəçinin "başla" deməsini gözlə.)
 
 ### Saxlama və hosting
 - Baza Google Drive-da ola bilməz. Plan: **böyük fayllar (PDF və s.) Google Drive-da**, saytın bazasında yalnız məlumat + Drive linki.
@@ -57,10 +58,13 @@ Təklif olunan stack (hələ təsdiqlənməyib): **Laravel + MySQL**, admin pane
 
 Keçmiş söhbətlərin yazısı: `docs/sohbet/` (tarixə görə). Yeni söhbətə başlayanda sonuncunu oxu. Hər söhbətin sonunda yeni fayl əlavə et və ya mövcudunu yenilə ki, başqa kompüterdə davam etmək olsun.
 
+## Harada qaldıq (2026-12-01)
+
+- Hazırdır: PHP 8.5 (Laragon), GitHub, Hostinger (PHP 8.5 + extension-lar), bölmələrin siyahısı, Kitablar sahələri.
+- **Növbəti addım:** istifadəçi "başla" deyəndə Laragon-da Laravel + Filament layihəsini modul strukturu ilə qurmaq (giriş səhifəsi + ilk modul Kitablar).
+
 ## Açıq suallar
 
-- "Giriş və kod": login + şifrə, yoxsa üstəlik PIN?
-- Tək istifadəçi, yoxsa rollar?
-- Bölmələr və hər birində hansı sahələr?
-- Fayl yükləmə (PDF, şəkil)?
-- Yalnız lokal, yoxsa `isayev.az` domenində internetdə?
+- Stack təsdiqi: Laravel + Filament (təklif olunub, etiraz olmayıb).
+- Kitablardan başqa bölmələrin sahələri.
+- Kitablar üçün fayllar: yalnız Google Drive linki, yoxsa sayta da şəkil/fayl yükləmə? (Kitab yazma və markalar üçün şəkil yükləmə lazım olacaq.)
