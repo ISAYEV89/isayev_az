@@ -36,6 +36,11 @@ Stack: **Laravel 13 + MySQL + Filament 5** (quruldu).
 - **Poçt markaları kolleksiyası** — Azərbaycan poçt markaları kolleksiyası. Ayrıca modul. Detalları sonra danışılacaq.
 - **Şəcərə** — ailə şəcərə ağacı səhifəsi. Ayrıca modul. **Ən sona saxlanılır** (sonuncu qurulacaq).
 
+**Modul quruluşu (həyata keçirilib):** `app/Modules/<Ad>/` → `<Ad>ServiceProvider.php` (migrasiyaları yükləyir; `bootstrap/providers.php`-də qeyd olunur), `<Ad>Plugin.php` (Filament plugin; `AdminPanelProvider::plugins()`-də qeyd olunur, resurs/səhifələri öz qovluğundan tapır), `Models/`, `Database/Migrations/`, `Filament/Resources/`. Resurs yaratmaq: `php artisan make:filament-resource <Model> --model-namespace="App\Modules\<Ad>\Models" --resource-namespace="App\Modules\<Ad>\Filament\Resources" --panel=admin --not-embedded`.
+- Dərsliklər (1-ci mərhələ hazır, 2026-12-02): cədvəllər `textbooks`, `lessons`, `lesson_questions`, `quiz_attempts`; panel: siyahı (`/derslikler`), dərslik formu, dərslik içində dərslər (sıralama, slide-over redaktor, "Oxudum" düyməsi). Qalıb: oxu səhifəsi, test, Word import, qeyd, lüğət, kart görünüşü.
+
+- **Görünüş (2026-12-02):** istifadəçi tünd mockup-ı bəyəndi. Default tünd rejim, primary Blue, gray Zinc, Inter şrifti. Öz CSS: `public/css/isayev.css` (build yoxdur, `isy-` prefiksli siniflər, HEAD_END render hook ilə qoşulur). Modullar siyahısı bir yerdə: `app/Support/Modules.php` (menyu "tezliklə" elementləri + panel kartları). İdarəetmə paneli: `app/Filament/Widgets/ModulesWidget.php` (xoş gəldin, "davam et", modul kartları). Dərsliklər siyahısı kart şəbəkəsidir (`contentGrid` + `derslikler::textbook-card` view).
+
 **Arxitektura qərarı:** hər bölmə geniş olacaq → **modul strukturu**. Hər bölmə öz qovluğunda (modeli, cədvəlləri, səhifələri, ayarları ayrı), menyuda öz qrupu. Bölmələr bir-birinə qarışmır, hər biri ayrıca böyüyür.
 
 (Kitablardan başqa bölmələrin sahələri hələ dəqiqləşdirilməyib. Dizaynı istifadəçi sayt qurulduqca deyəcək. Başlamaq üçün istifadəçinin "başla" deməsini gözlə.)
@@ -68,6 +73,7 @@ Keçmiş söhbətlərin yazısı: `docs/sohbet/` (tarixə görə). Yeni söhbət
 - **MySQL** baza `isayev` (root, şifrəsiz, lokal). **Filament 5.12** (Livewire 4) quruldu: panel `path('')` — sayt açılan kimi `/login`; qeydiyyat yox; `User` → `FilamentUser::canAccessPanel()` (hostinq üçün vacib). Rəng müvəqqəti Indigo. İstifadəçi `make:filament-user` ilə yaradılıb, giriş işləyir, interfeys az dilində.
 - **İlk modul: Dərsliklər** (Kitablar yox — istifadəçi dəyişdi, 2026-12-02). Əvvəlcə onun necə olacağını müzakirə edirik, sonra qururuq.
 - Hər şeyi birdən etmə, birdən izah etmə — bir mövzu, bir sual.
+- **2026-12-02: sayt işi DAYANDIRILDI** (görünüş yeniləndi: tünd tema, modul kartları, dərslik kartları). Davam edəndə: Word import → oxu səhifəsi → test. İstifadəçi əvvəlcə **isayev.de** və **isayev.az** saytlarını Hostinger-ə köçürmək istəyir.
 
 ## Açıq suallar
 

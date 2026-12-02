@@ -1,0 +1,107 @@
+/* Isayev — saytın öz görünüşü (Filament üzərində). Build tələb etmir. */
+
+:root {
+    --isy-bg: #ffffff;
+    --isy-card: #ffffff;
+    --isy-border: rgba(0, 0, 0, .09);
+    --isy-border-hover: rgba(0, 0, 0, .18);
+    --isy-text: #18181b;
+    --isy-muted: #71717a;
+    --isy-track: #e4e4e7;
+    --isy-accent: #2563eb;
+    --isy-success: #16a34a;
+    --isy-radius: 12px;
+}
+
+.dark {
+    --isy-card: #18181b;
+    --isy-border: rgba(255, 255, 255, .08);
+    --isy-border-hover: rgba(255, 255, 255, .18);
+    --isy-text: #f4f4f5;
+    --isy-muted: #a1a1aa;
+    --isy-track: #27272a;
+    --isy-accent: #3b82f6;
+    --isy-success: #22c55e;
+}
+
+/* Tünd rejimdə fon və menyu */
+.dark .fi-body { background: #09090b; }
+.dark .fi-sidebar,
+.dark .fi-topbar > nav,
+.dark .fi-topbar { background: #0f0f12; }
+.dark .fi-sidebar { border-right: 1px solid var(--isy-border); }
+
+/* Menyu elementləri bir az yığcam və yumşaq */
+.fi-sidebar-item-btn { border-radius: 8px; }
+.fi-sidebar-item .fi-badge { font-size: 10px; opacity: .7; }
+
+/* ---------- Kartlar ---------- */
+.isy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.isy-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--isy-card);
+    border: 1px solid var(--isy-border);
+    border-radius: var(--isy-radius);
+    padding: 16px 18px;
+    color: var(--isy-text);
+    text-decoration: none;
+    transition: border-color .15s, transform .15s;
+    min-height: 100%;
+}
+
+a.isy-card:hover { border-color: var(--isy-border-hover); transform: translateY(-1px); }
+
+.isy-card.is-soon { opacity: .5; }
+
+.isy-card-head { display: flex; align-items: center; gap: 10px; }
+
+.isy-icon {
+    width: 36px; height: 36px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--isy-accent) 14%, transparent);
+    color: var(--isy-accent);
+}
+.isy-icon svg { width: 20px; height: 20px; }
+
+.isy-title { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.isy-meta { color: var(--isy-muted); font-size: 13px; }
+.isy-count { margin-left: auto; color: var(--isy-muted); font-size: 13px; }
+
+/* İrəliləyiş xətti */
+.isy-bar {
+    height: 6px; border-radius: 3px; overflow: hidden;
+    background: var(--isy-track); margin-top: 8px;
+}
+.isy-bar > i { display: block; height: 100%; background: var(--isy-accent); border-radius: 3px; }
+.isy-bar.is-done > i { background: var(--isy-success); }
+.isy-progress-text { color: var(--isy-muted); font-size: 13px; }
+.isy-progress-text.is-done { color: var(--isy-success); }
+
+/* Örtük şəkli */
+.isy-cover {
+    margin: -16px -18px 8px; height: 120px;
+    border-radius: var(--isy-radius) var(--isy-radius) 0 0;
+    background: var(--isy-track) center / cover no-repeat;
+}
+
+/* Xoş gəldin bloku */
+.isy-hello { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.isy-hello h2 { font-size: 18px; font-weight: 600; color: var(--isy-text); }
+.isy-section-title { font-size: 13px; font-weight: 600; color: var(--isy-muted); text-transform: none; margin: 4px 0 10px; }
+
+/* Filament cədvəlini kart şəbəkəsində çərçivəsiz göstər */
+.isy-card-table .fi-ta-record { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.isy-card-table .fi-ta-record > *,
+.isy-card-table .fi-ta-record-content { padding: 0 !important; }
+.isy-card-table .fi-ta-record .isy-card { height: 100%; }
+.isy-card-table .fi-ta-content-grid,
+.isy-card-table .fi-ta-content-ctn > .fi-grid { padding: 16px 0 !important; gap: 14px; }
+.isy-card-table .fi-ta-ctn { background: transparent; box-shadow: none; border: 0; }
