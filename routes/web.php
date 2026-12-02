@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+// Saytın bütün səhifələri Filament paneli tərəfindən idarə olunur
+// (app/Providers/Filament/AdminPanelProvider.php, path = '').
+// Giriş etməmiş istifadəçi avtomatik giriş səhifəsinə yönləndirilir.

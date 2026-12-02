@@ -11,7 +11,7 @@
 - Daxildə: **ERP / admin panel məntiqi** — sol menyu, hər bölmədə siyahı + əlavə et / redaktə / bax, eyni səhifədə.
 - Çox bölmə olacaq → yeni bölmə əlavə etmək asan olmalıdır.
 
-Təklif olunan stack (hələ təsdiqlənməyib): **Laravel + MySQL**, admin panel üçün **Filament**.
+Stack: **Laravel 13 + MySQL + Filament 5** (quruldu).
 
 ### Giriş
 - **Tək istifadəçi** (sayt şəxsi istifadə üçündür). Qeydiyyat səhifəsi **olmayacaq** — istifadəçini özü (konsoldan/seeder ilə) yaradır.
@@ -65,6 +65,7 @@ Keçmiş söhbətlərin yazısı: `docs/sohbet/` (tarixə görə). Yeni söhbət
 
 - Hazırdır: PHP 8.5 (Laragon), GitHub, Hostinger (PHP 8.5 + extension-lar), bölmələrin siyahısı, Kitablar sahələri.
 - **Laravel 13.45 quraşdırıldı** (2026-12-02), `isayev.test`-də açılır. Laravel-in öz CLAUDE.md/AGENTS.md faylları götürülmədi. Qeyd: Laragon mövcud vhost faylını yeniləmir — `public` problemi olsa `C:\laragon\etc\apache2\sites-enabled\auto.<ad>.test.conf` silinib Laragon yenidən başladılır.
+- **MySQL** baza `isayev` (root, şifrəsiz, lokal). **Filament 5.12** (Livewire 4) quruldu: panel `path('')` — sayt açılan kimi `/login`; qeydiyyat yox; `User` → `FilamentUser::canAccessPanel()` (hostinq üçün vacib). Rəng müvəqqəti Indigo. İstifadəçi `make:filament-user` ilə yaradılıb, giriş işləyir, interfeys az dilində.
 - **İlk modul: Dərsliklər** (Kitablar yox — istifadəçi dəyişdi, 2026-12-02). Əvvəlcə onun necə olacağını müzakirə edirik, sonra qururuq.
 - Hər şeyi birdən etmə, birdən izah etmə — bir mövzu, bir sual.
 
