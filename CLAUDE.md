@@ -21,6 +21,9 @@ Təklif olunan stack (hələ təsdiqlənməyib): **Laravel + MySQL**, admin pane
 - **Kitablar / Məqalələr arxivi** — oxuduğu kitablar və məqalələr, səliqəli arxiv kimi. Sahələr (təsdiqlənib):
   növ (kitab/məqalə), ad, müəllif, kateqoriya/mövzu, dil, status (oxumaq istəyirəm / oxuyuram / oxudum), başlama və bitirmə tarixi, qiymət (1–5 ulduz), qeydlər/xülasə, sitatlar, fayl linki (Google Drive), mənbə linki, etiketlər (tag).
 
+- **Dərsliklər (İLK MODUL, dizayn təsdiqlənib 2026-12-02)** — nümunə: `WebSocket_dersliyi.docx` (1 dərslik → Giriş + 6 dərs + Əlavə A/B; dərsdə 1.1, 1.2… bölmələr, kod blokları (PHP/JS/BASH/TEXT), cədvəllər, xülasə, ev tapşırığı).
+  - Ekranlar: (1) dərsliklər kartları + irəliləyiş %, "Word-dan import", "Yeni dərslik"; (2) dərslik içi — dərslərin siyahısı, ✓ oxundu, test balı, "davam et", yekun test; (3) dərs oxu — mətn, rəngli kod + "Kopyala", öz qeydim, əvvəlki/növbəti, "Oxudum, testə keç"; (4) test — çoxseçimli, sual-sual, nəticə saxlanır, səhvlər düzgün cavabla göstərilir, təkrar etmək olur.
+  - Əlavələr: Word (.docx) import (Heading1 = dərs, Heading2 = bölmə, kod blokları), dərsə öz qeydlər, dərslik lüğəti, ev tapşırığı "etdim". Test suallarını Claude hazırlayır, istifadəçi düzəldir.
 - **Gündəlik plan** — günün işləri, saatlarla.
 - **Tapşırıqlar (To-do)** — ediləcək işlər, status, son tarix.
 - **Dərsliklər** — dərs materialları, fənn və sinfə görə.
@@ -61,7 +64,9 @@ Keçmiş söhbətlərin yazısı: `docs/sohbet/` (tarixə görə). Yeni söhbət
 ## Harada qaldıq (2026-12-01)
 
 - Hazırdır: PHP 8.5 (Laragon), GitHub, Hostinger (PHP 8.5 + extension-lar), bölmələrin siyahısı, Kitablar sahələri.
-- **Növbəti addım:** istifadəçi "başla" deyəndə Laragon-da Laravel + Filament layihəsini modul strukturu ilə qurmaq (giriş səhifəsi + ilk modul Kitablar).
+- **Laravel 13.45 quraşdırıldı** (2026-12-02), `isayev.test`-də açılır. Laravel-in öz CLAUDE.md/AGENTS.md faylları götürülmədi. Qeyd: Laragon mövcud vhost faylını yeniləmir — `public` problemi olsa `C:\laragon\etc\apache2\sites-enabled\auto.<ad>.test.conf` silinib Laragon yenidən başladılır.
+- **İlk modul: Dərsliklər** (Kitablar yox — istifadəçi dəyişdi, 2026-12-02). Əvvəlcə onun necə olacağını müzakirə edirik, sonra qururuq.
+- Hər şeyi birdən etmə, birdən izah etmə — bir mövzu, bir sual.
 
 ## Açıq suallar
 
