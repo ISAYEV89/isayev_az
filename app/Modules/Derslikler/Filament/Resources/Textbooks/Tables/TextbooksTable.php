@@ -2,6 +2,7 @@
 
 namespace App\Modules\Derslikler\Filament\Resources\Textbooks\Tables;
 
+use App\Modules\Derslikler\Filament\Resources\Textbooks\TextbookResource;
 use App\Modules\Derslikler\Models\Textbook;
 use Filament\Tables\Columns\Layout\View;
 use Filament\Tables\Filters\SelectFilter;
@@ -19,6 +20,8 @@ class TextbooksTable
             ->extraAttributes(['class' => 'isy-card-table'])
             ->defaultSort('sort')
             ->modifyQueryUsing(fn ($query) => $query->withCount('lessons'))
+            // Karta basanda dərslik içi (oxu görünüşü) açılır; redaktə oradan
+            ->recordUrl(fn (Textbook $record) => TextbookResource::getUrl('view', ['record' => $record]))
             ->contentGrid([
                 'md' => 2,
                 'xl' => 3,

@@ -52,6 +52,7 @@ class TextbookForm
                             ->image()
                             ->disk('public')
                             ->directory('derslikler/covers')
+                            ->helperText('Yalnız şəkil (kitabın üz qabığı). Word faylından dərslik yaratmaq üçün yuxarıdakı "Word-dan import" düyməsini istifadə edin.')
                             ->columnSpanFull(),
                     ]),
             ]);

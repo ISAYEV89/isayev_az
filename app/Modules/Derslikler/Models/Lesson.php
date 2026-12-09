@@ -43,4 +43,10 @@ class Lesson extends Model
     {
         return $this->read_at !== null;
     }
+
+    /** Bu dərsin son test cəhdi */
+    public function lastAttempt(): ?QuizAttempt
+    {
+        return $this->attempts()->latest('id')->first();
+    }
 }

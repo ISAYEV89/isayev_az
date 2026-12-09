@@ -2,6 +2,7 @@
 
 namespace App\Modules\Derslikler\Filament\Resources\Textbooks\RelationManagers;
 
+use App\Modules\Derslikler\Filament\Resources\Textbooks\TextbookResource;
 use App\Modules\Derslikler\Models\Lesson;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -105,6 +106,14 @@ class LessonsRelationManager extends RelationManager
                     ->slideOver(),
             ])
             ->recordActions([
+                Action::make('read')
+                    ->label('Oxu')
+                    ->icon(Heroicon::OutlinedBookOpen)
+                    ->color('primary')
+                    ->url(fn (Lesson $record) => TextbookResource::getUrl('read', [
+                        'record' => $this->getOwnerRecord(),
+                        'lesson' => $record,
+                    ])),
                 Action::make('toggleRead')
                     ->label(fn (Lesson $record) => $record->isRead() ? 'Oxunmayıb et' : 'Oxudum')
                     ->icon(Heroicon::OutlinedCheck)

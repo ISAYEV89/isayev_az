@@ -7,7 +7,7 @@
     @if ($next)
         <div class="isy-section-title">Davam et</div>
         <a class="isy-card" style="margin-bottom: 20px; max-width: 520px"
-           href="{{ \App\Modules\Derslikler\Filament\Resources\Textbooks\TextbookResource::getUrl('edit', ['record' => $next->textbook_id]) }}">
+           href="{{ \App\Modules\Derslikler\Filament\Resources\Textbooks\TextbookResource::getUrl('read', ['record' => $next->textbook_id, 'lesson' => $next->id]) }}" wire:navigate>
             <div class="isy-card-head">
                 <span class="isy-icon">{{ \Filament\Support\generate_icon_html(\Filament\Support\Icons\Heroicon::OutlinedPlay) }}</span>
                 <div>

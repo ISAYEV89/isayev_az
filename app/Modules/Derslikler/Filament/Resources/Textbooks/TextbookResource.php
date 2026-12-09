@@ -5,7 +5,12 @@ namespace App\Modules\Derslikler\Filament\Resources\Textbooks;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\CreateTextbook;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\EditTextbook;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\ListTextbooks;
+use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\ReadLesson;
+use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\TakeQuiz;
+use App\Modules\Derslikler\Filament\Resources\Textbooks\Pages\ViewTextbook;
+use App\Modules\Derslikler\Filament\Resources\Textbooks\RelationManagers\GlossaryRelationManager;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\RelationManagers\LessonsRelationManager;
+use App\Modules\Derslikler\Filament\Resources\Textbooks\RelationManagers\QuestionsRelationManager;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\Schemas\TextbookForm;
 use App\Modules\Derslikler\Filament\Resources\Textbooks\Tables\TextbooksTable;
 use App\Modules\Derslikler\Models\Textbook;
@@ -47,6 +52,8 @@ class TextbookResource extends Resource
     {
         return [
             LessonsRelationManager::class,
+            QuestionsRelationManager::class,
+            GlossaryRelationManager::class,
         ];
     }
 
@@ -55,7 +62,10 @@ class TextbookResource extends Resource
         return [
             'index' => ListTextbooks::route('/'),
             'create' => CreateTextbook::route('/create'),
+            'view' => ViewTextbook::route('/{record}'),
             'edit' => EditTextbook::route('/{record}/edit'),
+            'read' => ReadLesson::route('/{record}/ders/{lesson}'),
+            'quiz' => TakeQuiz::route('/{record}/test/{lesson}'),
         ];
     }
 }

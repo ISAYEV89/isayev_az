@@ -43,10 +43,16 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('16rem')
             ->spa()
-            // Öz CSS faylımız (public/css/isayev.css) — build tələb etmir
+            // Öz CSS və JS fayllarımız (public/css/isayev.css, public/js/isayev.js) — build tələb etmir
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): string => '<link rel="stylesheet" href="' . asset('css/isayev.css') . '?v=' . filemtime(public_path('css/isayev.css')) . '">',
+                fn (): string => '<link rel="stylesheet" href="' . asset('css/isayev.css') . '?v=' . filemtime(public_path('css/isayev.css')) . '">'
+                    . '<script charset="utf-8" src="' . asset('js/isayev.js') . '?v=' . filemtime(public_path('js/isayev.js')) . '"></script>',
+            )
+            // Yuxarı paneldə açıq/tünd rejim düyməsi
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn (): string => view('filament.theme-toggle')->render(),
             )
             ->plugins([
                 // Modullar — hər biri app/Modules/<Ad> qovluğundadır

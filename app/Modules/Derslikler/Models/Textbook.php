@@ -30,6 +30,17 @@ class Textbook extends Model
         return $this->hasMany(QuizAttempt::class);
     }
 
+    public function glossary(): HasMany
+    {
+        return $this->hasMany(GlossaryTerm::class)->orderBy('term');
+    }
+
+    /** Oxunmamış ilk dərs ("davam et" üçün); hamısı oxunubsa null */
+    public function nextLesson(): ?Lesson
+    {
+        return $this->lessons()->whereNull('read_at')->first();
+    }
+
     /** İrəliləyiş faizi: oxunmuş dərs / bütün dərslər */
     public function progressPercent(): int
     {
